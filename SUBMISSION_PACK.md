@@ -44,10 +44,9 @@ per target per tempo. Mainnet after testnet scrutiny.
 
 ## Links
 
-Repository: TO FILL once the public repo is created.
-Live scoreboard: TO FILL once hosting is up.
-Demo video: TO FILL after upload. Link only, uploaded by
-Goodluck, same as Router.
+Repository: https://github.com/Goodluckigweze/witness
+Live scoreboard: https://orange-space-waffle-jwwxq9p6qrxcqq76-8091.app.github.dev
+Demo video: https://youtu.be/ARABCSW-6TU
 Testnet NetUID: 701
 
 ## Wallet address

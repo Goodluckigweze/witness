@@ -59,23 +59,21 @@ which is commit-reveal working as designed. Rounds ran at blocks
 - 10 tests passing, named for the mechanism. No live paid calls.
 - README with formula, gaming analysis, judge checklist.
 - DEMO_SCRIPT.md six shots. SUBMISSION_PACK.md form fields.
-- Local git repo, two commits. Public GitHub repo not created;
-  that waits for a fresh word from Goodluck. Creation plus push
-  is one step once approved: create repo "witness", add remote,
-  push main.
-- Scoreboard serves locally on port 8091 with real state.
-  Public hosting not up: needs a Codespace or equivalent plus a
-  port flip by Goodluck, same as Subnet Router. Exact step when
-  approved: create codespace from the public repo, run
-  uvicorn witness.scoreboard:app --port 8091, flip port 8091
-  public.
+- Public repo live: github.com/Goodluckigweze/witness, pushed
+  10 December 2026 on Goodluck's word.
+- Scoreboard hosted on Codespaces (orange-space-waffle), port
+  8091 public, verified from outside 10 December 2026:
+  https://orange-space-waffle-jwwxq9p6qrxcqq76-8091.app.github.dev
+  Port visibility resets on codespace restart; re-flip if the
+  link ever returns 401.
+- Demo video built and verified (2:14, voiceover, captions),
+  uploaded by Goodluck 10 December 2026:
+  https://youtu.be/ARABCSW-6TU
+- Daily rounds run every morning until 16 January 2027 so the
+  on-chain history deepens through judging.
 
-## Remaining user steps only
+## Remaining steps
 
-1. Approve public GitHub repo creation and push.
-2. Codespace creation and port flip for the scoreboard, or
-   approve another host.
-3. Film and upload the demo video himself, same as Router,
-   then HackQuest submission with the video link.
-4. Nothing else. Registration, neurons, rounds, weights and
-   packs are handled here.
+1. HackQuest submission, Track 1 Build a Subnet, NetUID 701.
+2. Nothing else. Registration, neurons, rounds, weights,
+   hosting and packs are handled here.
