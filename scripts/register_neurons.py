@@ -46,6 +46,14 @@ def main():
             print(hotkey, "already registered", registered[hotkey])
             continue
         hotkey_ss58 = wallet(hotkey).hotkey.ss58_address
+        existing = cl.read("uid", netuid=NETUID, hotkey_ss58=hotkey_ss58)
+        if existing is not None:
+            print(hotkey, "already on chain uid", existing)
+            registered[hotkey] = {"uid": existing, "hotkey": hotkey_ss58,
+                                  "tx": {"note": "registered in earlier run"}}
+            with open(OUT_PATH, "w") as fh:
+                json.dump(registered, fh, indent=2)
+            continue
         wait_for_burn(cl)
         result = cl.execute(
             bt.BurnedRegister(netuid=NETUID, hotkey_ss58=hotkey_ss58),
