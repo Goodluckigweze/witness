@@ -1,0 +1,1 @@
+{"forwardPorts":[8091],"name":"witness","portsAttributes":{"8091":{"label":"Witness scoreboard","onAutoForward":"notify"}},"postStartCommand":"bash /workspaces/witness/.devcontainer/start-scoreboard.sh"}

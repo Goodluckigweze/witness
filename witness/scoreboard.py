@@ -7,24 +7,64 @@ simulated would be labelled simulated; nothing here is.
 """
 import json
 import os
+import threading
+import time
 
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse, JSONResponse
 
+BASE = os.path.join(os.path.dirname(__file__), "..")
 STATE_PATH = os.environ.get(
-    "WITNESS_STATE",
-    os.path.join(os.path.dirname(__file__), "..", "state.json"))
+    "WITNESS_STATE", os.path.join(BASE, "state.json"))
+# Public snapshot committed with the repo, so a fresh checkout or
+# Codespace serves the recorded rounds. It holds public chain data
+# only: hotkeys, extrinsics, scores and weights. No keys.
+SNAPSHOT_PATH = os.path.join(BASE, "scoreboard_state.json")
 
 app = FastAPI(title="Witness scoreboard")
 
+_live_block = {"height": None, "checked_at": 0.0}
+_live_lock = threading.Lock()
+
+
+def _refresh_live_block():
+    """Read the current testnet block height. Read only, no wallet."""
+    try:
+        from witness.chain import block_height
+        height = block_height()
+    except Exception:
+        return
+    with _live_lock:
+        _live_block["height"] = height
+        _live_block["checked_at"] = time.time()
+
 
 def load_state():
-    try:
-        with open(STATE_PATH) as fh:
-            return json.load(fh)
-    except (OSError, ValueError):
-        return {"netuid": 701, "network": "Bittensor testnet",
-                "rounds": [], "chain": {}}
+    for path in (STATE_PATH, SNAPSHOT_PATH):
+        try:
+            with open(path) as fh:
+                state = json.load(fh)
+            break
+        except (OSError, ValueError):
+            continue
+    else:
+        state = {"netuid": 701, "network": "Bittensor testnet",
+                 "rounds": [], "chain": {}}
+    # Keep the block height live. Refresh in the background at most
+    # once a minute so the page never waits on the chain. Until the
+    # first read lands, the recorded snapshot height is shown.
+    with _live_lock:
+        height = _live_block["height"]
+        stale = time.time() - _live_block["checked_at"] > 60
+    if stale:
+        threading.Thread(target=_refresh_live_block,
+                         daemon=True).start()
+        with _live_lock:
+            _live_block["checked_at"] = time.time()
+    if height:
+        state.setdefault("chain", {})["block_height"] = height
+        state["chain"]["block_source"] = "live testnet read"
+    return state
 
 
 @app.get("/api/state")
