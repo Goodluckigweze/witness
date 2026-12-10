@@ -117,7 +117,7 @@ def main():
                   f"correct {m.get('correct')}/{m.get('checked')} "
                   f"canary_lies {m.get('canary_lies')} "
                   f"weight {record['weights'].get(miner_id)}")
-        if chain:
+        if chain and index == args.rounds:
             with open(NEURONS_PATH) as fh:
                 neurons = json.load(fh)
             uid_weights = {}
