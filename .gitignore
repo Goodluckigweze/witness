@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.pyc
+state.json
+neurons.json
+.env
