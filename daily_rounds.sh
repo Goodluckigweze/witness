@@ -27,7 +27,7 @@ print(f"VERIFY ok rounds={len(rounds)} liar={w['liar']:.4f} "
       f"honest={w['miner1']:.4f} updated={d['updated_at']}")
 PYEOF
 
-git add state.json scoreboard_state.json
+git add scoreboard_state.json
 if git diff --cached --quiet; then
   echo "RESULT ok no-change rounds=$BEFORE"
   exit 0
