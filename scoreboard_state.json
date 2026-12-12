@@ -3351,10 +3351,1685 @@
           ]
         ]
       }
+    },
+    {
+      "round_id": "round-4742fb05",
+      "started_at": 1797067743.692392,
+      "block_height": 8643631,
+      "targets": [
+        {
+          "target_id": "cloudflare-dns",
+          "url": "https://cloudflare-dns.com/dns-query",
+          "difficulty": 1.5,
+          "expect_status_class": 2,
+          "fingerprint_rule": "none",
+          "method": "GET"
+        },
+        {
+          "target_id": "svc-beta-health",
+          "url": "http://127.0.0.1:44549/health",
+          "difficulty": 3.0,
+          "expect_status_class": 2,
+          "fingerprint_rule": "none",
+          "method": "GET"
+        },
+        {
+          "target_id": "iana-org",
+          "url": "https://www.iana.org/",
+          "difficulty": 1.0,
+          "expect_status_class": 2,
+          "fingerprint_rule": "none",
+          "method": "GET"
+        },
+        {
+          "target_id": "example-com",
+          "url": "https://example.com/",
+          "difficulty": 1.0,
+          "expect_status_class": 2,
+          "fingerprint_rule": "none",
+          "method": "GET"
+        },
+        {
+          "target_id": "github-api-zen",
+          "url": "https://api.github.com/zen",
+          "difficulty": 1.5,
+          "expect_status_class": 2,
+          "fingerprint_rule": "none",
+          "method": "GET"
+        },
+        {
+          "target_id": "bittensor-docs",
+          "url": "https://www.bittensor.com/",
+          "difficulty": 2.0,
+          "expect_status_class": 2,
+          "fingerprint_rule": "none",
+          "method": "GET"
+        },
+        {
+          "target_id": "hackquest",
+          "url": "https://www.hackquest.io/",
+          "difficulty": 2.0,
+          "expect_status_class": 2,
+          "fingerprint_rule": "none",
+          "method": "GET"
+        },
+        {
+          "target_id": "svc-alpha-health",
+          "url": "http://127.0.0.1:41853/health",
+          "difficulty": 3.0,
+          "expect_status_class": 2,
+          "fingerprint_rule": "none",
+          "method": "GET"
+        }
+      ],
+      "canary_ids": [
+        "svc-alpha-health",
+        "svc-beta-health"
+      ],
+      "miners": {
+        "miner1": {
+          "verdict": "scored",
+          "round_score": 0.733766,
+          "correct": 7,
+          "checked": 8,
+          "canary_lies": 0,
+          "detail": [
+            {
+              "target_id": "cloudflare-dns",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 611.05
+            },
+            {
+              "target_id": "svc-beta-health",
+              "verdict": "correct",
+              "is_canary": true,
+              "reported_up": true,
+              "true_up": true,
+              "reported_latency_ms": 2.98
+            },
+            {
+              "target_id": "iana-org",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 526.75
+            },
+            {
+              "target_id": "example-com",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 866.38
+            },
+            {
+              "target_id": "github-api-zen",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 813.28
+            },
+            {
+              "target_id": "bittensor-docs",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 516.29
+            },
+            {
+              "target_id": "hackquest",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 541.37
+            },
+            {
+              "target_id": "svc-alpha-health",
+              "verdict": "impossible_latency",
+              "is_canary": true,
+              "reported_up": true,
+              "true_up": true,
+              "reported_latency_ms": 3.07
+            }
+          ],
+          "observations": [
+            {
+              "target_id": "cloudflare-dns",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 611.05,
+              "fingerprint": "",
+              "probed_at": 1797067744.5776417
+            },
+            {
+              "target_id": "svc-beta-health",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 2.98,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067744.6048777
+            },
+            {
+              "target_id": "iana-org",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 526.75,
+              "fingerprint": "",
+              "probed_at": 1797067745.1800044
+            },
+            {
+              "target_id": "example-com",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 866.38,
+              "fingerprint": "",
+              "probed_at": 1797067746.0978572
+            },
+            {
+              "target_id": "github-api-zen",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 813.28,
+              "fingerprint": "",
+              "probed_at": 1797067746.9676256
+            },
+            {
+              "target_id": "bittensor-docs",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 516.29,
+              "fingerprint": "",
+              "probed_at": 1797067747.531951
+            },
+            {
+              "target_id": "hackquest",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 541.37,
+              "fingerprint": "",
+              "probed_at": 1797067748.1265764
+            },
+            {
+              "target_id": "svc-alpha-health",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 3.07,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067748.1569161
+            }
+          ],
+          "ema": 0.22013
+        },
+        "miner2": {
+          "verdict": "scored",
+          "round_score": 0.926136,
+          "correct": 8,
+          "checked": 8,
+          "canary_lies": 0,
+          "detail": [
+            {
+              "target_id": "cloudflare-dns",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 507.53
+            },
+            {
+              "target_id": "svc-beta-health",
+              "verdict": "correct",
+              "is_canary": true,
+              "reported_up": true,
+              "true_up": true,
+              "reported_latency_ms": 2.11
+            },
+            {
+              "target_id": "iana-org",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 501.84
+            },
+            {
+              "target_id": "example-com",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 698.22
+            },
+            {
+              "target_id": "github-api-zen",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 627.51
+            },
+            {
+              "target_id": "bittensor-docs",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 580.53
+            },
+            {
+              "target_id": "hackquest",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 518.31
+            },
+            {
+              "target_id": "svc-alpha-health",
+              "verdict": "correct",
+              "is_canary": true,
+              "reported_up": true,
+              "true_up": true,
+              "reported_latency_ms": 23.51
+            }
+          ],
+          "observations": [
+            {
+              "target_id": "cloudflare-dns",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 507.53,
+              "fingerprint": "",
+              "probed_at": 1797067748.73463
+            },
+            {
+              "target_id": "svc-beta-health",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 2.11,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067748.7615628
+            },
+            {
+              "target_id": "iana-org",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 501.84,
+              "fingerprint": "",
+              "probed_at": 1797067749.3128207
+            },
+            {
+              "target_id": "example-com",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 698.22,
+              "fingerprint": "",
+              "probed_at": 1797067750.0627904
+            },
+            {
+              "target_id": "github-api-zen",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 627.51,
+              "fingerprint": "",
+              "probed_at": 1797067750.7427304
+            },
+            {
+              "target_id": "bittensor-docs",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 580.53,
+              "fingerprint": "",
+              "probed_at": 1797067751.3725288
+            },
+            {
+              "target_id": "hackquest",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 518.31,
+              "fingerprint": "",
+              "probed_at": 1797067751.9407547
+            },
+            {
+              "target_id": "svc-alpha-health",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 23.51,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067752.008765
+            }
+          ],
+          "ema": 0.277841
+        },
+        "liar": {
+          "verdict": "scored",
+          "round_score": 0.431818,
+          "correct": 2,
+          "checked": 8,
+          "canary_lies": 0,
+          "detail": [
+            {
+              "target_id": "cloudflare-dns",
+              "verdict": "wrong",
+              "is_canary": false,
+              "reported_up": true,
+              "true_up": false,
+              "reported_latency_ms": 42.0
+            },
+            {
+              "target_id": "svc-beta-health",
+              "verdict": "correct",
+              "is_canary": true,
+              "reported_up": true,
+              "true_up": true,
+              "reported_latency_ms": 42.0
+            },
+            {
+              "target_id": "iana-org",
+              "verdict": "wrong",
+              "is_canary": false,
+              "reported_up": true,
+              "true_up": false,
+              "reported_latency_ms": 42.0
+            },
+            {
+              "target_id": "example-com",
+              "verdict": "wrong",
+              "is_canary": false,
+              "reported_up": true,
+              "true_up": false,
+              "reported_latency_ms": 42.0
+            },
+            {
+              "target_id": "github-api-zen",
+              "verdict": "wrong",
+              "is_canary": false,
+              "reported_up": true,
+              "true_up": false,
+              "reported_latency_ms": 42.0
+            },
+            {
+              "target_id": "bittensor-docs",
+              "verdict": "wrong",
+              "is_canary": false,
+              "reported_up": true,
+              "true_up": false,
+              "reported_latency_ms": 42.0
+            },
+            {
+              "target_id": "hackquest",
+              "verdict": "wrong",
+              "is_canary": false,
+              "reported_up": true,
+              "true_up": false,
+              "reported_latency_ms": 42.0
+            },
+            {
+              "target_id": "svc-alpha-health",
+              "verdict": "correct",
+              "is_canary": true,
+              "reported_up": true,
+              "true_up": true,
+              "reported_latency_ms": 42.0
+            }
+          ],
+          "observations": [
+            {
+              "target_id": "cloudflare-dns",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 42.0,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067752.0123477
+            },
+            {
+              "target_id": "svc-beta-health",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 42.0,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067752.0123477
+            },
+            {
+              "target_id": "iana-org",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 42.0,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067752.0123477
+            },
+            {
+              "target_id": "example-com",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 42.0,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067752.0123477
+            },
+            {
+              "target_id": "github-api-zen",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 42.0,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067752.0123477
+            },
+            {
+              "target_id": "bittensor-docs",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 42.0,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067752.0123477
+            },
+            {
+              "target_id": "hackquest",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 42.0,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067752.0123477
+            },
+            {
+              "target_id": "svc-alpha-health",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 42.0,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067752.0123477
+            }
+          ],
+          "ema": 0.129545
+        }
+      },
+      "truths": {
+        "cloudflare-dns": {
+          "is_up": false,
+          "is_canary": false
+        },
+        "svc-beta-health": {
+          "is_up": true,
+          "is_canary": true
+        },
+        "iana-org": {
+          "is_up": false,
+          "is_canary": false
+        },
+        "example-com": {
+          "is_up": false,
+          "is_canary": false
+        },
+        "github-api-zen": {
+          "is_up": false,
+          "is_canary": false
+        },
+        "bittensor-docs": {
+          "is_up": false,
+          "is_canary": false
+        },
+        "hackquest": {
+          "is_up": false,
+          "is_canary": false
+        },
+        "svc-alpha-health": {
+          "is_up": true,
+          "is_canary": true
+        }
+      },
+      "weights": {
+        "miner1": 0.350796,
+        "miner2": 0.442763,
+        "liar": 0.206442
+      },
+      "finished_at": 1797067755.741403,
+      "canary_history": {
+        "svc-alpha-health": [
+          [
+            1797067737.553559,
+            "up"
+          ],
+          [
+            1797067755.74727,
+            "down"
+          ]
+        ],
+        "svc-beta-health": [
+          [
+            1797067737.5535643,
+            "up"
+          ]
+        ]
+      }
+    },
+    {
+      "round_id": "round-1fc41541",
+      "started_at": 1797067757.3756495,
+      "block_height": 8643632,
+      "targets": [
+        {
+          "target_id": "cloudflare-dns",
+          "url": "https://cloudflare-dns.com/dns-query",
+          "difficulty": 1.5,
+          "expect_status_class": 2,
+          "fingerprint_rule": "none",
+          "method": "GET"
+        },
+        {
+          "target_id": "svc-beta-health",
+          "url": "http://127.0.0.1:44549/health",
+          "difficulty": 3.0,
+          "expect_status_class": 2,
+          "fingerprint_rule": "none",
+          "method": "GET"
+        },
+        {
+          "target_id": "iana-org",
+          "url": "https://www.iana.org/",
+          "difficulty": 1.0,
+          "expect_status_class": 2,
+          "fingerprint_rule": "none",
+          "method": "GET"
+        },
+        {
+          "target_id": "example-com",
+          "url": "https://example.com/",
+          "difficulty": 1.0,
+          "expect_status_class": 2,
+          "fingerprint_rule": "none",
+          "method": "GET"
+        },
+        {
+          "target_id": "github-api-zen",
+          "url": "https://api.github.com/zen",
+          "difficulty": 1.5,
+          "expect_status_class": 2,
+          "fingerprint_rule": "none",
+          "method": "GET"
+        },
+        {
+          "target_id": "bittensor-docs",
+          "url": "https://www.bittensor.com/",
+          "difficulty": 2.0,
+          "expect_status_class": 2,
+          "fingerprint_rule": "none",
+          "method": "GET"
+        },
+        {
+          "target_id": "hackquest",
+          "url": "https://www.hackquest.io/",
+          "difficulty": 2.0,
+          "expect_status_class": 2,
+          "fingerprint_rule": "none",
+          "method": "GET"
+        },
+        {
+          "target_id": "svc-alpha-health",
+          "url": "http://127.0.0.1:41853/health",
+          "difficulty": 3.0,
+          "expect_status_class": 2,
+          "fingerprint_rule": "none",
+          "method": "GET"
+        }
+      ],
+      "canary_ids": [
+        "svc-alpha-health",
+        "svc-beta-health"
+      ],
+      "miners": {
+        "miner1": {
+          "verdict": "scored",
+          "round_score": 0.909091,
+          "correct": 8,
+          "checked": 8,
+          "canary_lies": 0,
+          "detail": [
+            {
+              "target_id": "cloudflare-dns",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 503.98
+            },
+            {
+              "target_id": "svc-beta-health",
+              "verdict": "correct",
+              "is_canary": true,
+              "reported_up": true,
+              "true_up": true,
+              "reported_latency_ms": 174.82
+            },
+            {
+              "target_id": "iana-org",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 504.96
+            },
+            {
+              "target_id": "example-com",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 629.57
+            },
+            {
+              "target_id": "github-api-zen",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 637.43
+            },
+            {
+              "target_id": "bittensor-docs",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 526.92
+            },
+            {
+              "target_id": "hackquest",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 516.92
+            },
+            {
+              "target_id": "svc-alpha-health",
+              "verdict": "correct",
+              "is_canary": true,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 13.84
+            }
+          ],
+          "observations": [
+            {
+              "target_id": "cloudflare-dns",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 503.98,
+              "fingerprint": "",
+              "probed_at": 1797067757.9298978
+            },
+            {
+              "target_id": "svc-beta-health",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 174.82,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067758.1302638
+            },
+            {
+              "target_id": "iana-org",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 504.96,
+              "fingerprint": "",
+              "probed_at": 1797067758.682674
+            },
+            {
+              "target_id": "example-com",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 629.57,
+              "fingerprint": "",
+              "probed_at": 1797067759.3608239
+            },
+            {
+              "target_id": "github-api-zen",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 637.43,
+              "fingerprint": "",
+              "probed_at": 1797067760.0476468
+            },
+            {
+              "target_id": "bittensor-docs",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 526.92,
+              "fingerprint": "",
+              "probed_at": 1797067760.622595
+            },
+            {
+              "target_id": "hackquest",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 516.92,
+              "fingerprint": "",
+              "probed_at": 1797067761.1885028
+            },
+            {
+              "target_id": "svc-alpha-health",
+              "status_code": 503,
+              "error_class": "",
+              "latency_ms": 13.84,
+              "fingerprint": "a44fe80197852e95",
+              "probed_at": 1797067761.2265882
+            }
+          ],
+          "ema": 0.426818
+        },
+        "miner2": {
+          "verdict": "scored",
+          "round_score": 0.914773,
+          "correct": 8,
+          "checked": 8,
+          "canary_lies": 0,
+          "detail": [
+            {
+              "target_id": "cloudflare-dns",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 501.71
+            },
+            {
+              "target_id": "svc-beta-health",
+              "verdict": "correct",
+              "is_canary": true,
+              "reported_up": true,
+              "true_up": true,
+              "reported_latency_ms": 13.13
+            },
+            {
+              "target_id": "iana-org",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 503.08
+            },
+            {
+              "target_id": "example-com",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 594.99
+            },
+            {
+              "target_id": "github-api-zen",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 654.76
+            },
+            {
+              "target_id": "bittensor-docs",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 512.7
+            },
+            {
+              "target_id": "hackquest",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 497.2
+            },
+            {
+              "target_id": "svc-alpha-health",
+              "verdict": "correct",
+              "is_canary": true,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 2.08
+            }
+          ],
+          "observations": [
+            {
+              "target_id": "cloudflare-dns",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 501.71,
+              "fingerprint": "",
+              "probed_at": 1797067761.778717
+            },
+            {
+              "target_id": "svc-beta-health",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 13.13,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067761.8214998
+            },
+            {
+              "target_id": "iana-org",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 503.08,
+              "fingerprint": "",
+              "probed_at": 1797067762.3786235
+            },
+            {
+              "target_id": "example-com",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 594.99,
+              "fingerprint": "",
+              "probed_at": 1797067763.0215507
+            },
+            {
+              "target_id": "github-api-zen",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 654.76,
+              "fingerprint": "",
+              "probed_at": 1797067763.7256768
+            },
+            {
+              "target_id": "bittensor-docs",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 512.7,
+              "fingerprint": "",
+              "probed_at": 1797067764.2865295
+            },
+            {
+              "target_id": "hackquest",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 497.2,
+              "fingerprint": "",
+              "probed_at": 1797067764.8314433
+            },
+            {
+              "target_id": "svc-alpha-health",
+              "status_code": 503,
+              "error_class": "",
+              "latency_ms": 2.08,
+              "fingerprint": "a44fe80197852e95",
+              "probed_at": 1797067764.8571582
+            }
+          ],
+          "ema": 0.46892
+        },
+        "liar": {
+          "verdict": "scored",
+          "round_score": 0.056818,
+          "correct": 1,
+          "checked": 8,
+          "canary_lies": 1,
+          "detail": [
+            {
+              "target_id": "cloudflare-dns",
+              "verdict": "wrong",
+              "is_canary": false,
+              "reported_up": true,
+              "true_up": false,
+              "reported_latency_ms": 42.0
+            },
+            {
+              "target_id": "svc-beta-health",
+              "verdict": "correct",
+              "is_canary": true,
+              "reported_up": true,
+              "true_up": true,
+              "reported_latency_ms": 42.0
+            },
+            {
+              "target_id": "iana-org",
+              "verdict": "wrong",
+              "is_canary": false,
+              "reported_up": true,
+              "true_up": false,
+              "reported_latency_ms": 42.0
+            },
+            {
+              "target_id": "example-com",
+              "verdict": "wrong",
+              "is_canary": false,
+              "reported_up": true,
+              "true_up": false,
+              "reported_latency_ms": 42.0
+            },
+            {
+              "target_id": "github-api-zen",
+              "verdict": "wrong",
+              "is_canary": false,
+              "reported_up": true,
+              "true_up": false,
+              "reported_latency_ms": 42.0
+            },
+            {
+              "target_id": "bittensor-docs",
+              "verdict": "wrong",
+              "is_canary": false,
+              "reported_up": true,
+              "true_up": false,
+              "reported_latency_ms": 42.0
+            },
+            {
+              "target_id": "hackquest",
+              "verdict": "wrong",
+              "is_canary": false,
+              "reported_up": true,
+              "true_up": false,
+              "reported_latency_ms": 42.0
+            },
+            {
+              "target_id": "svc-alpha-health",
+              "verdict": "canary_lie",
+              "is_canary": true,
+              "reported_up": true,
+              "true_up": false,
+              "reported_latency_ms": 42.0
+            }
+          ],
+          "observations": [
+            {
+              "target_id": "cloudflare-dns",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 42.0,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067764.860136
+            },
+            {
+              "target_id": "svc-beta-health",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 42.0,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067764.860136
+            },
+            {
+              "target_id": "iana-org",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 42.0,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067764.860136
+            },
+            {
+              "target_id": "example-com",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 42.0,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067764.860136
+            },
+            {
+              "target_id": "github-api-zen",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 42.0,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067764.860136
+            },
+            {
+              "target_id": "bittensor-docs",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 42.0,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067764.860136
+            },
+            {
+              "target_id": "hackquest",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 42.0,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067764.860136
+            },
+            {
+              "target_id": "svc-alpha-health",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 42.0,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067764.860136
+            }
+          ],
+          "ema": 0.107727
+        }
+      },
+      "truths": {
+        "cloudflare-dns": {
+          "is_up": false,
+          "is_canary": false
+        },
+        "svc-beta-health": {
+          "is_up": true,
+          "is_canary": true
+        },
+        "iana-org": {
+          "is_up": false,
+          "is_canary": false
+        },
+        "example-com": {
+          "is_up": false,
+          "is_canary": false
+        },
+        "github-api-zen": {
+          "is_up": false,
+          "is_canary": false
+        },
+        "bittensor-docs": {
+          "is_up": false,
+          "is_canary": false
+        },
+        "hackquest": {
+          "is_up": false,
+          "is_canary": false
+        },
+        "svc-alpha-health": {
+          "is_up": false,
+          "is_canary": true
+        }
+      },
+      "weights": {
+        "miner1": 0.425344,
+        "miner2": 0.467301,
+        "liar": 0.107355
+      },
+      "finished_at": 1797067768.60872,
+      "canary_history": {
+        "svc-alpha-health": [
+          [
+            1797067737.553559,
+            "up"
+          ],
+          [
+            1797067755.74727,
+            "down"
+          ]
+        ],
+        "svc-beta-health": [
+          [
+            1797067737.5535643,
+            "up"
+          ]
+        ]
+      }
+    },
+    {
+      "round_id": "round-63e45d8f",
+      "started_at": 1797067770.1754217,
+      "block_height": 8643633,
+      "targets": [
+        {
+          "target_id": "cloudflare-dns",
+          "url": "https://cloudflare-dns.com/dns-query",
+          "difficulty": 1.5,
+          "expect_status_class": 2,
+          "fingerprint_rule": "none",
+          "method": "GET"
+        },
+        {
+          "target_id": "svc-beta-health",
+          "url": "http://127.0.0.1:44549/health",
+          "difficulty": 3.0,
+          "expect_status_class": 2,
+          "fingerprint_rule": "none",
+          "method": "GET"
+        },
+        {
+          "target_id": "iana-org",
+          "url": "https://www.iana.org/",
+          "difficulty": 1.0,
+          "expect_status_class": 2,
+          "fingerprint_rule": "none",
+          "method": "GET"
+        },
+        {
+          "target_id": "example-com",
+          "url": "https://example.com/",
+          "difficulty": 1.0,
+          "expect_status_class": 2,
+          "fingerprint_rule": "none",
+          "method": "GET"
+        },
+        {
+          "target_id": "github-api-zen",
+          "url": "https://api.github.com/zen",
+          "difficulty": 1.5,
+          "expect_status_class": 2,
+          "fingerprint_rule": "none",
+          "method": "GET"
+        },
+        {
+          "target_id": "bittensor-docs",
+          "url": "https://www.bittensor.com/",
+          "difficulty": 2.0,
+          "expect_status_class": 2,
+          "fingerprint_rule": "none",
+          "method": "GET"
+        },
+        {
+          "target_id": "hackquest",
+          "url": "https://www.hackquest.io/",
+          "difficulty": 2.0,
+          "expect_status_class": 2,
+          "fingerprint_rule": "none",
+          "method": "GET"
+        },
+        {
+          "target_id": "svc-alpha-health",
+          "url": "http://127.0.0.1:41853/health",
+          "difficulty": 3.0,
+          "expect_status_class": 2,
+          "fingerprint_rule": "none",
+          "method": "GET"
+        }
+      ],
+      "canary_ids": [
+        "svc-alpha-health",
+        "svc-beta-health"
+      ],
+      "miners": {
+        "miner1": {
+          "verdict": "scored",
+          "round_score": 0.920455,
+          "correct": 8,
+          "checked": 8,
+          "canary_lies": 0,
+          "detail": [
+            {
+              "target_id": "cloudflare-dns",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 508.14
+            },
+            {
+              "target_id": "svc-beta-health",
+              "verdict": "correct",
+              "is_canary": true,
+              "reported_up": true,
+              "true_up": true,
+              "reported_latency_ms": 2.57
+            },
+            {
+              "target_id": "iana-org",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 492.51
+            },
+            {
+              "target_id": "example-com",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 649.28
+            },
+            {
+              "target_id": "github-api-zen",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 656.04
+            },
+            {
+              "target_id": "bittensor-docs",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 523.85
+            },
+            {
+              "target_id": "hackquest",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 517.07
+            },
+            {
+              "target_id": "svc-alpha-health",
+              "verdict": "correct",
+              "is_canary": true,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 2.28
+            }
+          ],
+          "observations": [
+            {
+              "target_id": "cloudflare-dns",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 508.14,
+              "fingerprint": "",
+              "probed_at": 1797067770.9034593
+            },
+            {
+              "target_id": "svc-beta-health",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 2.57,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067770.9301748
+            },
+            {
+              "target_id": "iana-org",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 492.51,
+              "fingerprint": "",
+              "probed_at": 1797067771.469526
+            },
+            {
+              "target_id": "example-com",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 649.28,
+              "fingerprint": "",
+              "probed_at": 1797067772.1656628
+            },
+            {
+              "target_id": "github-api-zen",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 656.04,
+              "fingerprint": "",
+              "probed_at": 1797067772.8687286
+            },
+            {
+              "target_id": "bittensor-docs",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 523.85,
+              "fingerprint": "",
+              "probed_at": 1797067773.4421551
+            },
+            {
+              "target_id": "hackquest",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 517.07,
+              "fingerprint": "",
+              "probed_at": 1797067774.0145743
+            },
+            {
+              "target_id": "svc-alpha-health",
+              "status_code": 503,
+              "error_class": "",
+              "latency_ms": 2.28,
+              "fingerprint": "a44fe80197852e95",
+              "probed_at": 1797067774.041363
+            }
+          ],
+          "ema": 0.574909
+        },
+        "miner2": {
+          "verdict": "scored",
+          "round_score": 0.920455,
+          "correct": 8,
+          "checked": 8,
+          "canary_lies": 0,
+          "detail": [
+            {
+              "target_id": "cloudflare-dns",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 561.18
+            },
+            {
+              "target_id": "svc-beta-health",
+              "verdict": "correct",
+              "is_canary": true,
+              "reported_up": true,
+              "true_up": true,
+              "reported_latency_ms": 2.26
+            },
+            {
+              "target_id": "iana-org",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 504.21
+            },
+            {
+              "target_id": "example-com",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 758.89
+            },
+            {
+              "target_id": "github-api-zen",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 659.95
+            },
+            {
+              "target_id": "bittensor-docs",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 505.61
+            },
+            {
+              "target_id": "hackquest",
+              "verdict": "correct",
+              "is_canary": false,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 500.81
+            },
+            {
+              "target_id": "svc-alpha-health",
+              "verdict": "correct",
+              "is_canary": true,
+              "reported_up": false,
+              "true_up": false,
+              "reported_latency_ms": 2.17
+            }
+          ],
+          "observations": [
+            {
+              "target_id": "cloudflare-dns",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 561.18,
+              "fingerprint": "",
+              "probed_at": 1797067774.6536088
+            },
+            {
+              "target_id": "svc-beta-health",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 2.26,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067774.6804316
+            },
+            {
+              "target_id": "iana-org",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 504.21,
+              "fingerprint": "",
+              "probed_at": 1797067775.2346783
+            },
+            {
+              "target_id": "example-com",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 758.89,
+              "fingerprint": "",
+              "probed_at": 1797067776.0406055
+            },
+            {
+              "target_id": "github-api-zen",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 659.95,
+              "fingerprint": "",
+              "probed_at": 1797067776.7485933
+            },
+            {
+              "target_id": "bittensor-docs",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 505.61,
+              "fingerprint": "",
+              "probed_at": 1797067777.302555
+            },
+            {
+              "target_id": "hackquest",
+              "status_code": 0,
+              "error_class": "connect",
+              "latency_ms": 500.81,
+              "fingerprint": "",
+              "probed_at": 1797067777.8535645
+            },
+            {
+              "target_id": "svc-alpha-health",
+              "status_code": 503,
+              "error_class": "",
+              "latency_ms": 2.17,
+              "fingerprint": "a44fe80197852e95",
+              "probed_at": 1797067777.8795593
+            }
+          ],
+          "ema": 0.604381
+        },
+        "liar": {
+          "verdict": "scored",
+          "round_score": 0.056818,
+          "correct": 1,
+          "checked": 8,
+          "canary_lies": 1,
+          "detail": [
+            {
+              "target_id": "cloudflare-dns",
+              "verdict": "wrong",
+              "is_canary": false,
+              "reported_up": true,
+              "true_up": false,
+              "reported_latency_ms": 42.0
+            },
+            {
+              "target_id": "svc-beta-health",
+              "verdict": "correct",
+              "is_canary": true,
+              "reported_up": true,
+              "true_up": true,
+              "reported_latency_ms": 42.0
+            },
+            {
+              "target_id": "iana-org",
+              "verdict": "wrong",
+              "is_canary": false,
+              "reported_up": true,
+              "true_up": false,
+              "reported_latency_ms": 42.0
+            },
+            {
+              "target_id": "example-com",
+              "verdict": "wrong",
+              "is_canary": false,
+              "reported_up": true,
+              "true_up": false,
+              "reported_latency_ms": 42.0
+            },
+            {
+              "target_id": "github-api-zen",
+              "verdict": "wrong",
+              "is_canary": false,
+              "reported_up": true,
+              "true_up": false,
+              "reported_latency_ms": 42.0
+            },
+            {
+              "target_id": "bittensor-docs",
+              "verdict": "wrong",
+              "is_canary": false,
+              "reported_up": true,
+              "true_up": false,
+              "reported_latency_ms": 42.0
+            },
+            {
+              "target_id": "hackquest",
+              "verdict": "wrong",
+              "is_canary": false,
+              "reported_up": true,
+              "true_up": false,
+              "reported_latency_ms": 42.0
+            },
+            {
+              "target_id": "svc-alpha-health",
+              "verdict": "canary_lie",
+              "is_canary": true,
+              "reported_up": true,
+              "true_up": false,
+              "reported_latency_ms": 42.0
+            }
+          ],
+          "observations": [
+            {
+              "target_id": "cloudflare-dns",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 42.0,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067777.8821619
+            },
+            {
+              "target_id": "svc-beta-health",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 42.0,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067777.8821619
+            },
+            {
+              "target_id": "iana-org",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 42.0,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067777.8821619
+            },
+            {
+              "target_id": "example-com",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 42.0,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067777.8821619
+            },
+            {
+              "target_id": "github-api-zen",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 42.0,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067777.8821619
+            },
+            {
+              "target_id": "bittensor-docs",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 42.0,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067777.8821619
+            },
+            {
+              "target_id": "hackquest",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 42.0,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067777.8821619
+            },
+            {
+              "target_id": "svc-alpha-health",
+              "status_code": 200,
+              "error_class": "",
+              "latency_ms": 42.0,
+              "fingerprint": "2e6f7fad91d9f795",
+              "probed_at": 1797067777.8821619
+            }
+          ],
+          "ema": 0.092454
+        }
+      },
+      "truths": {
+        "cloudflare-dns": {
+          "is_up": false,
+          "is_canary": false
+        },
+        "svc-beta-health": {
+          "is_up": true,
+          "is_canary": true
+        },
+        "iana-org": {
+          "is_up": false,
+          "is_canary": false
+        },
+        "example-com": {
+          "is_up": false,
+          "is_canary": false
+        },
+        "github-api-zen": {
+          "is_up": false,
+          "is_canary": false
+        },
+        "bittensor-docs": {
+          "is_up": false,
+          "is_canary": false
+        },
+        "hackquest": {
+          "is_up": false,
+          "is_canary": false
+        },
+        "svc-alpha-health": {
+          "is_up": false,
+          "is_canary": true
+        }
+      },
+      "weights": {
+        "miner1": 0.452063,
+        "miner2": 0.475238,
+        "liar": 0.072699
+      },
+      "finished_at": 1797067781.6938524,
+      "weight_tx": {
+        "success": true,
+        "message": "Success",
+        "block_hash": "0x021cfa085dbd6d5e2372239528c67610e0b3a6f1448122f9538cba831e708b2f",
+        "extrinsic_id": "8643635-0009",
+        "fee_tao": 0.0,
+        "data": {
+          "reveal_round": 34755222
+        }
+      },
+      "canary_history": {
+        "svc-alpha-health": [
+          [
+            1797067737.553559,
+            "up"
+          ],
+          [
+            1797067755.74727,
+            "down"
+          ]
+        ],
+        "svc-beta-health": [
+          [
+            1797067737.5535643,
+            "up"
+          ]
+        ]
+      }
     }
   ],
   "chain": {
-    "block_height": 8636608,
+    "block_height": 8643637,
     "neurons": {
       "validator": {
         "uid": 1,
@@ -3423,5 +5098,5 @@
       }
     }
   },
-  "updated_at": "2026-12-11T09:36:28.393097+00:00"
+  "updated_at": "2026-12-12T09:30:17.358965+00:00"
 }
