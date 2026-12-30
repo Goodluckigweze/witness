@@ -133,7 +133,7 @@ liar, `witness/validator.py` round orchestration,
 ## Run a miner in five commands
 
     git clone <repo> && cd witness
-    python3 -m venv venv && venv/bin/pip install -r requirements.txt
+    python3 -m venv venv && venv/bin/pip install -r requirements-full.txt
     venv/bin/python -m pytest tests/ -q
     venv/bin/uvicorn witness.scoreboard:app --port 8091
     venv/bin/python scripts/run_round.py --rounds 3
@@ -188,3 +188,12 @@ routers, with Subnet Router as first customer. Canary pools per
 validator with rotation as a service. Sybil cluster discounting
 in weights. Mainnet registration when the mechanism has survived
 testnet scrutiny, funded by incubation or fees rather than hope.
+
+## Hosted scoreboard
+
+The scoreboard also runs on Vercel as a serverless FastAPI app.
+It serves the committed public snapshot. Rounds run outside
+Vercel on a schedule and commit fresh state, then Vercel
+redeploys from the repository. The Codespace demo remains a
+backup. Local chain work uses requirements-full.txt. The web
+scoreboard uses the lighter requirements.txt.

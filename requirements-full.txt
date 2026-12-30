@@ -1,0 +1,2 @@
+-r requirements.txt
+bittensor==11.3.8
