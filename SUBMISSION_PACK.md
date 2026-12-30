@@ -45,7 +45,8 @@ per target per tempo. Mainnet after testnet scrutiny.
 ## Links
 
 Repository: https://github.com/Goodluckigweze/witness
-Live scoreboard: https://orange-space-waffle-jwwxq9p6qrxcqq76-8091.app.github.dev
+Live scoreboard: https://witness-six-rho.vercel.app
+Backup scoreboard: https://orange-space-waffle-jwwxq9p6qrxcqq76-8091.app.github.dev
 Demo video: https://youtu.be/ARABCSW-6TU
 Testnet NetUID: 701
 
