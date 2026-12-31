@@ -12,6 +12,12 @@ venv/bin/python scripts/run_round.py --rounds 3 --set-weights
 
 cp state.json scoreboard_state.json
 
+# Refresh the reliability snapshot in the same daily commit.
+# Warn and keep the previous snapshot if it fails; rounds
+# publishing must never be blocked by a snapshot source.
+venv/bin/python scripts/security_snapshot.py \
+  || echo "WARN security snapshot failed, keeping previous"
+
 venv/bin/python - "$BEFORE" <<'PYEOF'
 import json, sys
 from datetime import datetime, timezone
@@ -25,9 +31,13 @@ w = rounds[-1]["weights"]
 assert w["liar"] < w["miner1"] and w["liar"] < w["miner2"], w
 print(f"VERIFY ok rounds={len(rounds)} liar={w['liar']:.4f} "
       f"honest={w['miner1']:.4f} updated={d['updated_at']}")
+sec = json.load(open("security_state.json"))
+fresh = sec["generated_at"].startswith(today)
+print(f"VERIFY security generated_at={sec['generated_at']} "
+      f"fresh_today={fresh}")
 PYEOF
 
-git add scoreboard_state.json
+git add scoreboard_state.json security_state.json daily_rounds.sh
 if git diff --cached --quiet; then
   echo "RESULT ok no-change rounds=$BEFORE"
   exit 0

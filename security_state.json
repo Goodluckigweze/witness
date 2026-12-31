@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T08:09:20Z",
-  "generated_at_epoch": 1798704560.803991,
+  "generated_at": "2026-12-31T08:54:06Z",
+  "generated_at_epoch": 1798707246.8544707,
   "signals": {
     "dependency": {
       "package": "risc0-zkvm",
@@ -42,7 +42,7 @@
       }
     ],
     "chain": {
-      "snapshot_height": 9840544,
+      "snapshot_height": 9840768,
       "runtime_spec": 607,
       "runtime_name": "node-subtensor",
       "source": "finney public RPC, read only"
