@@ -264,8 +264,14 @@ async function refresh(){
   html+="<div class='card'><h2>Chain status<span class='pill "+esc(cv.state)+"'>"+esc(cv.state)+"</span></h2>"+
     "<p>"+esc(cv.detail)+". Snapshot height "+esc(ch.snapshot_height)+", runtime "+esc(ch.runtime_name)+" "+esc(ch.runtime_spec)+".</p>"+
     "<p class='note'>Source: "+esc(ch.source)+". A stalled head can mean a halt or a stale read. The page flags it either way.</p></div>";
-  html+="<div class='card'><h2>Key migration</h2><p><b>"+esc((d.key_migration||{}).state)+"</b></p><p class='note'>"+esc((d.key_migration||{}).detail)+"</p></div>";
-  html+="<div class='card'><h2>Bridge outflows</h2><p><b>"+esc((d.bridge||{}).state)+"</b></p><p class='note'>"+esc((d.bridge||{}).detail)+"</p></div>";
+  const km=d.key_migration||{}, kw=km.window||{};
+  html+="<div class='card'><h2>Key migration</h2><p><b>"+esc(km.state)+"</b> · "+esc(km.total_events??"unknown")+" PqKeys events in blocks "+esc(kw.from_block)+" to "+esc(kw.to_block)+" ("+esc(kw.blocks_scanned)+"/"+esc(kw.blocks_requested)+" scanned, about "+esc(kw.approx_hours)+" hours)</p>"+
+    "<p class='note'>"+esc(Object.entries(km.event_counts||{}).map(([k,v])=>k+": "+v).join(", ")||"No PqKeys events in window")+". "+esc(km.detail)+"</p>"+
+    ((km.recent||[]).length?"<ul>"+km.recent.map(x=>"<li>Block "+esc(x.block)+" · "+esc(x.event)+" · "+esc(x.call||"call not classified")+" · <code>"+esc(x.account)+"</code></li>").join("")+"</ul>":"")+"</div>";
+  const br=d.bridge||{}, bw=br.window||{}, bx=br.external||{};
+  html+="<div class='card'><h2>Bridge flows, labelled routes</h2><p><b>"+esc(br.state)+"</b> · bridge bound "+esc(Number(bx.in_tao||0).toFixed(3))+" TAO in "+esc(bx.in_count||0)+" transfers, returned "+esc(Number(bx.out_tao||0).toFixed(3))+" TAO in "+esc(bx.out_count||0)+", net "+esc(Number(bx.net_tao||0).toFixed(3))+" TAO, blocks "+esc(bw.from_block)+" to "+esc(bw.to_block)+"</p><ul>"+
+    (br.accounts||[]).map(a=>"<li>"+esc(a.label)+" <code>"+esc(a.address)+"</code>: in "+esc(Number(a.in_tao).toFixed(3))+" TAO ("+esc(a.in_count)+"), out "+esc(Number(a.out_tao).toFixed(3))+" ("+esc(a.out_count)+"), net "+esc(Number(a.net_tao).toFixed(3))+"</li>").join("")+"</ul>"+
+    "<p class='note'>"+esc(br.detail)+"</p></div>";
   html+="<div class='card'><h2>Recent runtime releases</h2><ul>"+
     (d.releases||[]).map(r=>"<li><a href='"+esc(r.url)+"'>"+esc(r.tag)+"</a> · "+esc(r.published_at)+"</li>").join("")+"</ul></div>";
   document.getElementById("cards").innerHTML=html;

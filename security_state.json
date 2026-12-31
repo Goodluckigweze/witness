@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T08:54:06Z",
-  "generated_at_epoch": 1798707246.8544707,
+  "generated_at": "2026-12-31T09:06:36Z",
+  "generated_at_epoch": 1798707996.4745357,
   "signals": {
     "dependency": {
       "package": "risc0-zkvm",
@@ -42,18 +42,100 @@
       }
     ],
     "chain": {
-      "snapshot_height": 9840768,
+      "snapshot_height": 9840830,
       "runtime_spec": 607,
       "runtime_name": "node-subtensor",
       "source": "finney public RPC, read only"
     },
     "key_migration": {
-      "state": "watching runtime and releases",
-      "detail": "Proof based key migration is the path that made dependency freshness load bearing in December 2026. This page tracks the runtime version and release cadence around it. It does not decode migration extrinsics yet, so it cannot count migration calls. That limit is stated, not hidden."
+      "event_counts": {},
+      "total_events": 0,
+      "recent": [],
+      "state": "decoded from chain events",
+      "window": {
+        "from_block": 9840111,
+        "to_block": 9840830,
+        "blocks_requested": 720,
+        "blocks_scanned": 720,
+        "complete": true,
+        "approx_hours": 2.4,
+        "source": "finney archive RPC System.Events, decoded against runtime metadata",
+        "runtime_spec": 607
+      },
+      "detail": "PqKeys events decoded from System.Events against runtime metadata over the scanned window. Recent events are classified by decoding their extrinsic. A bound commitment is a key authority change, not by itself proof of theft."
     },
     "bridge": {
-      "state": "not measured",
-      "detail": "Bridge outflows are not measured here. Public bridge totals need a labelled address set we have not verified, and an unlabelled total would mislead."
+      "accounts": [
+        {
+          "route": "taobridge",
+          "label": "TaoBridge custody",
+          "address": "5HiveMEoWPmQmBAb8v63bKPcFhgTGCmST1TVZNvPHSTKFLCv",
+          "in_count": 5,
+          "in_rao": 4734815491730,
+          "out_count": 24,
+          "out_rao": 4736899979515,
+          "in_tao": 4734.81549173,
+          "out_tao": 4736.899979515,
+          "net_tao": -2.0844877850004195
+        },
+        {
+          "route": "forevermoney",
+          "label": "ForeverMoney gateway mirror",
+          "address": "5D5NjAsz8fwaGVdHZW3zhA3846MercYspxbd4ZU8TJt9wba2",
+          "in_count": 1,
+          "in_rao": 109801690711,
+          "out_count": 3,
+          "out_rao": 109801690711,
+          "in_tao": 109.801690711,
+          "out_tao": 109.801690711,
+          "net_tao": 0.0
+        },
+        {
+          "route": "forevermoney",
+          "label": "ForeverMoney alpha vault mirror",
+          "address": "5Gv8p6jx8CuVz9dhPvgq5EkNt119r6FV4FjHDv3PgEr1jaws",
+          "in_count": 1,
+          "in_rao": 109800000000,
+          "out_count": 1,
+          "out_rao": 109800000000,
+          "in_tao": 109.8,
+          "out_tao": 109.8,
+          "net_tao": 0.0
+        },
+        {
+          "route": "forevermoney",
+          "label": "ForeverMoney TAO pool mirror",
+          "address": "5EsZCmcVaN74Czo2yTQ6Ctaarg1XHZ1MrqbS9wXsDZare8Ha",
+          "in_count": 0,
+          "in_rao": 0,
+          "out_count": 0,
+          "out_rao": 0,
+          "in_tao": 0.0,
+          "out_tao": 0.0,
+          "net_tao": 0.0
+        }
+      ],
+      "external": {
+        "in_count": 6,
+        "in_rao": 4844617182441,
+        "out_count": 27,
+        "out_rao": 4846701670226,
+        "in_tao": 4844.617182441,
+        "out_tao": 4846.701670226,
+        "net_tao": -2.08448778499951
+      },
+      "state": "measured for labelled routes",
+      "window": {
+        "from_block": 9840111,
+        "to_block": 9840830,
+        "blocks_requested": 720,
+        "blocks_scanned": 720,
+        "complete": true,
+        "approx_hours": 2.4,
+        "source": "finney archive RPC System.Events, decoded against runtime metadata",
+        "runtime_spec": 607
+      },
+      "detail": "Native TAO transfers touching labelled TaoBridge custody and ForeverMoney mirror accounts. External totals exclude hops between ForeverMoney mirrors, so one amount is not counted twice. Other bridges are not covered, and a transfer into custody is bridge bound, not proof the far side paid out."
     }
   },
   "timeline": [
@@ -81,13 +163,16 @@
   "limits": [
     "This page reports freshness and status. It does not prevent attacks and does not audit code.",
     "A dependency pin below a fixed version is a flag to investigate, not proof the running network is exploitable.",
-    "Migration extrinsics are not decoded yet, and bridge outflows are not measured. Both gaps are labelled on the page.",
+    "Migration and bridge figures cover the scanned block window and labelled routes only. Other bridges and older blocks are outside the totals.",
     "Snapshot fields refresh on the outside schedule. The live head is read at request time and cached for a minute."
   ],
   "sources": [
     "https://github.com/risc0/risc0/security/advisories/GHSA-2hwm-f3w3-mqh4",
     "https://github.com/opentensor/subtensor/releases",
     "https://docs.taoswap.org/blog/bittensor-hack-december-2026/",
-    "https://www.coindesk.com/tech/2026/12/30/bittensor-founder-pledges-to-repay-users-after-reported-usd36-million-tao-hack"
+    "https://www.coindesk.com/tech/2026/12/30/bittensor-founder-pledges-to-repay-users-after-reported-usd36-million-tao-hack",
+    "https://docs.forevermoney.ai/contract-addresses",
+    "https://docs2.taostats.io/api/exchange/get-exchange/",
+    "https://archive.chain.opentensor.ai"
   ]
 }

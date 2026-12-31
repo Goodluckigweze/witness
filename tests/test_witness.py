@@ -189,3 +189,41 @@ def test_security_routes():
     assert data["dependency"]["verdict"]["state"] in (
         "behind", "current", "unknown")
     assert data["limits"]
+
+
+def test_security_event_aggregation_counts_migration_and_bridge():
+    import importlib.util
+    import os
+    path = os.path.join(os.path.dirname(__file__), "..",
+                        "scripts", "security_snapshot.py")
+    spec = importlib.util.spec_from_file_location(
+        "security_snapshot", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    tao = "5HiveMEoWPmQmBAb8v63bKPcFhgTGCmST1TVZNvPHSTKFLCv"
+    gateway = "5D5NjAsz8fwaGVdHZW3zhA3846MercYspxbd4ZU8TJt9wba2"
+    vault = "5Gv8p6jx8CuVz9dhPvgq5EkNt119r6FV4FjHDv3PgEr1jaws"
+    events = [(100, [
+        {"module_id": "PqKeys", "event_id": "PqCommitmentBound",
+         "attributes": {"account": "5Example"},
+         "extrinsic_idx": 6},
+        {"module_id": "Balances", "event_id": "Transfer",
+         "attributes": {"from": "5User", "to": tao,
+                        "amount": 2_000_000_000}},
+        {"module_id": "Balances", "event_id": "Transfer",
+         "attributes": {"from": tao, "to": "5User",
+                        "amount": 500_000_000}},
+        {"module_id": "Balances", "event_id": "Transfer",
+         "attributes": {"from": "5User", "to": gateway,
+                        "amount": 3_000_000_000}},
+        # Internal ForeverMoney hop: per account yes, external no.
+        {"module_id": "Balances", "event_id": "Transfer",
+         "attributes": {"from": gateway, "to": vault,
+                        "amount": 3_000_000_000}},
+    ])]
+    migration, bridge = module.aggregate_events(events)
+    assert migration["event_counts"] == {"PqCommitmentBound": 1}
+    assert migration["recent"][0]["block"] == 100
+    assert bridge["external"]["in_tao"] == 5.0
+    assert bridge["external"]["out_tao"] == 0.5
+    assert bridge["external"]["net_tao"] == 4.5

@@ -208,6 +208,10 @@ December 2026 incident is the evidence for why advisory to
 upgrade lag belongs on a reliability page. Snapshot fields come
 from scripts/security_snapshot.py on the outside schedule. The
 live head is read at request time. Limits are stated on the
-page: it reports freshness, it does not prevent attacks,
-migration extrinsics are not decoded yet, and bridge outflows
-are not measured.
+page: it reports freshness, it does not prevent attacks.
+Key migration events and labelled bridge flows are decoded
+from System.Events over a 720 block window on the archive
+RPC. TaoBridge custody is labelled by the Taostats registry.
+ForeverMoney mirror accounts derive from its published
+contracts. External bridge totals exclude hops between
+ForeverMoney mirrors. Other bridges are not covered.
