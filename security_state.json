@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T09:06:36Z",
-  "generated_at_epoch": 1798707996.4745357,
+  "generated_at": "2026-12-31T09:30:41Z",
+  "generated_at_epoch": 1798709441.605479,
   "signals": {
     "dependency": {
       "package": "risc0-zkvm",
@@ -42,7 +42,7 @@
       }
     ],
     "chain": {
-      "snapshot_height": 9840830,
+      "snapshot_height": 9840951,
       "runtime_spec": 607,
       "runtime_name": "node-subtensor",
       "source": "finney public RPC, read only"
@@ -53,8 +53,8 @@
       "recent": [],
       "state": "decoded from chain events",
       "window": {
-        "from_block": 9840111,
-        "to_block": 9840830,
+        "from_block": 9840232,
+        "to_block": 9840951,
         "blocks_requested": 720,
         "blocks_scanned": 720,
         "complete": true,
@@ -70,13 +70,13 @@
           "route": "taobridge",
           "label": "TaoBridge custody",
           "address": "5HiveMEoWPmQmBAb8v63bKPcFhgTGCmST1TVZNvPHSTKFLCv",
-          "in_count": 5,
-          "in_rao": 4734815491730,
+          "in_count": 6,
+          "in_rao": 4734914291730,
           "out_count": 24,
           "out_rao": 4736899979515,
-          "in_tao": 4734.81549173,
+          "in_tao": 4734.91429173,
           "out_tao": 4736.899979515,
-          "net_tao": -2.0844877850004195
+          "net_tao": -1.985687785000664
         },
         {
           "route": "forevermoney",
@@ -94,12 +94,12 @@
           "route": "forevermoney",
           "label": "ForeverMoney alpha vault mirror",
           "address": "5Gv8p6jx8CuVz9dhPvgq5EkNt119r6FV4FjHDv3PgEr1jaws",
-          "in_count": 1,
-          "in_rao": 109800000000,
-          "out_count": 1,
-          "out_rao": 109800000000,
-          "in_tao": 109.8,
-          "out_tao": 109.8,
+          "in_count": 6,
+          "in_rao": 586040079028,
+          "out_count": 6,
+          "out_rao": 586040079028,
+          "in_tao": 586.040079028,
+          "out_tao": 586.040079028,
           "net_tao": 0.0
         },
         {
@@ -116,18 +116,18 @@
         }
       ],
       "external": {
-        "in_count": 6,
-        "in_rao": 4844617182441,
-        "out_count": 27,
-        "out_rao": 4846701670226,
-        "in_tao": 4844.617182441,
-        "out_tao": 4846.701670226,
-        "net_tao": -2.08448778499951
+        "in_count": 12,
+        "in_rao": 5320956061469,
+        "out_count": 32,
+        "out_rao": 5322941749254,
+        "in_tao": 5320.956061469,
+        "out_tao": 5322.941749254,
+        "net_tao": -1.9856877849997545
       },
       "state": "measured for labelled routes",
       "window": {
-        "from_block": 9840111,
-        "to_block": 9840830,
+        "from_block": 9840232,
+        "to_block": 9840951,
         "blocks_requested": 720,
         "blocks_scanned": 720,
         "complete": true,
