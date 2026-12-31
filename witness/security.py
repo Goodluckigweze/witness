@@ -123,9 +123,11 @@ def live_chain():
         stale = time.time() - _live["checked_at"] > 60
         current = dict(_live)
     if stale:
-        threading.Thread(target=_refresh_live, daemon=True).start()
+        # Synchronous: serverless instances freeze after the
+        # response, so a background thread may never land.
+        _refresh_live()
         with _lock:
-            _live["checked_at"] = time.time()
+            current = dict(_live)
     return current
 
 
