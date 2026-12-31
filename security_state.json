@@ -1,0 +1,93 @@
+{
+  "generated_at": "2026-12-31T08:09:20Z",
+  "generated_at_epoch": 1798704560.803991,
+  "signals": {
+    "dependency": {
+      "package": "risc0-zkvm",
+      "advisory": "GHSA-2hwm-f3w3-mqh4",
+      "fixed_version": "3.2.0",
+      "advisory_published_at": "2026-12-15T23:06:17Z",
+      "advisory_summary": "Forged receipts in RISC Zero zkVM 3.1.0 and earlier through three under-constrained circuits",
+      "advisory_url": "https://github.com/risc0/risc0/security/advisories/GHSA-2hwm-f3w3-mqh4",
+      "severity": "critical",
+      "pinned_version": "3.1.0",
+      "pin_source": "opentensor/subtensor Cargo.lock on main",
+      "note": "A pin below the fixed version is a freshness flag, not proof of exposure. Exposure depends on whether the affected verifier path is enabled in the running runtime."
+    },
+    "releases": [
+      {
+        "tag": "v607",
+        "published_at": "2026-12-30T18:22:38Z",
+        "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v607"
+      },
+      {
+        "tag": "v606",
+        "published_at": "2026-12-30T17:54:07Z",
+        "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v606"
+      },
+      {
+        "tag": "v604",
+        "published_at": "2026-12-29T19:21:47Z",
+        "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v604"
+      },
+      {
+        "tag": "v603",
+        "published_at": "2026-12-27T19:56:15Z",
+        "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v603"
+      },
+      {
+        "tag": "v602",
+        "published_at": "2026-12-22T21:37:57Z",
+        "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v602"
+      }
+    ],
+    "chain": {
+      "snapshot_height": 9840544,
+      "runtime_spec": 607,
+      "runtime_name": "node-subtensor",
+      "source": "finney public RPC, read only"
+    },
+    "key_migration": {
+      "state": "watching runtime and releases",
+      "detail": "Proof based key migration is the path that made dependency freshness load bearing in December 2026. This page tracks the runtime version and release cadence around it. It does not decode migration extrinsics yet, so it cannot count migration calls. That limit is stated, not hidden."
+    },
+    "bridge": {
+      "state": "not measured",
+      "detail": "Bridge outflows are not measured here. Public bridge totals need a labelled address set we have not verified, and an unlabelled total would mislead."
+    }
+  },
+  "timeline": [
+    {
+      "date": "2026-12-10",
+      "event": "Post quantum key migration added, with a proof based path verified by RISC Zero."
+    },
+    {
+      "date": "2026-12-15",
+      "event": "RISC Zero advisory GHSA-2hwm-f3w3-mqh4: receipts could verify for false statements in 3.1.0 and earlier. Fixed in 3.2.0, no workaround."
+    },
+    {
+      "date": "2026-12-29",
+      "event": "Subtensor v604 still listed risc0-zkvm 3.1.0 in its dependencies."
+    },
+    {
+      "date": "2026-12-30",
+      "event": "Six wallets had keys replaced through the proof path and five were emptied of about 229,157 TAO. Block production stopped for about eleven hours. Runtime 606 disabled proof based migration and 607 cleared the six bindings."
+    },
+    {
+      "date": "2026-12-30",
+      "event": "Chain resumed. About 91,000 TAO was reported recovered, with restitution pledged for the rest."
+    }
+  ],
+  "limits": [
+    "This page reports freshness and status. It does not prevent attacks and does not audit code.",
+    "A dependency pin below a fixed version is a flag to investigate, not proof the running network is exploitable.",
+    "Migration extrinsics are not decoded yet, and bridge outflows are not measured. Both gaps are labelled on the page.",
+    "Snapshot fields refresh on the outside schedule. The live head is read at request time and cached for a minute."
+  ],
+  "sources": [
+    "https://github.com/risc0/risc0/security/advisories/GHSA-2hwm-f3w3-mqh4",
+    "https://github.com/opentensor/subtensor/releases",
+    "https://docs.taoswap.org/blog/bittensor-hack-december-2026/",
+    "https://www.coindesk.com/tech/2026/12/30/bittensor-founder-pledges-to-repay-users-after-reported-usd36-million-tao-hack"
+  ]
+}

@@ -72,6 +72,17 @@ def api_state():
     return JSONResponse(load_state())
 
 
+@app.get("/api/security")
+def api_security():
+    from witness.security import security_payload
+    return JSONResponse(security_payload())
+
+
+@app.get("/security", response_class=HTMLResponse)
+def security_page():
+    return HTMLResponse(SECURITY_PAGE)
+
+
 @app.get("/", response_class=HTMLResponse)
 def index():
     return HTMLResponse(PAGE)
@@ -111,6 +122,7 @@ PAGE = """<!DOCTYPE html>
 </style>
 </head>
 <body>
+<nav class="note"><a href="/">Scoreboard</a> · <a href="/security">Network reliability</a></nav>
 <h1>Witness</h1>
 <p class="sub">Witness pays independent miners to prove, from many
 places at once, whether a subnet API is actually up, so routers and
@@ -177,6 +189,94 @@ async function refresh() {
 }
 refresh();
 setInterval(refresh, 30000);
+</script>
+</body>
+</html>
+"""
+
+SECURITY_PAGE = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Witness: network reliability</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+         margin: 0 auto; max-width: 880px; padding: 24px 16px 64px;
+         line-height: 1.55; }
+  h1 { font-size: 1.9rem; margin: 0 0 4px; }
+  .sub { opacity: .75; margin: 0 0 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 20px;
+          border: 1px solid #8884; border-radius: 10px;
+          padding: 12px 16px; margin-bottom: 20px; font-size: .95rem; }
+  .card { border: 1px solid #8884; border-radius: 10px;
+          padding: 14px 16px; margin: 12px 0; }
+  .card h2 { margin: 0 0 6px; font-size: 1.1rem; }
+  .pill { font-size: .75rem; border: 1px solid #8886;
+          border-radius: 99px; padding: 1px 8px; margin-left: 6px; }
+  .behind, .stalled { color: #cf222e; font-weight: 600; }
+  .current, .live { color: #1a7f37; font-weight: 600; }
+  .slow, .unknown { color: #b45309; font-weight: 600; }
+  .note { opacity: .75; font-size: .92rem; }
+  li { margin: 6px 0; }
+  code { font-size: .9em; }
+</style>
+</head>
+<body>
+<nav class="note"><a href="/">Scoreboard</a> · <a href="/security">Network reliability</a></nav>
+<h1>Network reliability</h1>
+<p class="sub">Witness attests whether subnet APIs are up. This
+page watches the layer underneath: block production, runtime
+version, and whether critical dependencies are current with
+their security advisories. Freshness made visible, so operators
+judge for themselves. It does not prevent attacks.</p>
+<div class="meta" id="meta">Loading signals.</div>
+<div id="cards"><p class="note">Loading.</p></div>
+<h2>Why dependency freshness is load bearing</h2>
+<p class="note">In December 2026 a proof based key migration
+path made one library version decisive. The advisory and fix
+were public for fifteen days before forged proofs replaced keys
+on six wallets. The lesson is not fear. It is that advisory to
+upgrade lag is a measurable reliability signal, so we measure
+it in public.</p>
+<div id="timeline"></div>
+<h2>Limits</h2>
+<div id="limits"></div>
+<h2>Sources</h2>
+<div id="sources"></div>
+<script>
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+async function refresh(){
+  const d = await (await fetch("/api/security")).json();
+  const dep=d.dependency||{}, ch=d.chain||{};
+  document.getElementById("meta").innerHTML =
+    "<span>Snapshot <b>"+esc(d.generated_at||"unknown")+"</b></span>"+
+    "<span>Live head <b>"+esc(ch.live_height??"unknown")+"</b></span>"+
+    "<span>Runtime <b>"+esc(ch.live_runtime??ch.runtime_spec??"unknown")+"</b></span>";
+  const dv=dep.verdict||{}, cv=ch.verdict||{};
+  let html="";
+  html+="<div class='card'><h2>Dependency freshness<span class='pill "+esc(dv.state)+"'>"+esc(dv.state)+"</span></h2>"+
+    "<p><code>"+esc(dep.package)+"</code> pinned <b>"+esc(dep.pinned_version)+"</b> in "+esc(dep.pin_source)+
+    ". Advisory <a href='"+esc(dep.advisory_url)+"'>"+esc(dep.advisory)+"</a> ("+esc(dep.severity)+
+    ", published "+esc(dep.advisory_published_at)+", "+esc(dep.advisory_age_days)+" days ago) fixed in <b>"+esc(dep.fixed_version)+"</b>.</p>"+
+    "<p class='note'>"+esc(dep.advisory_summary)+". "+esc(dv.detail)+". "+esc(dep.note)+"</p></div>";
+  html+="<div class='card'><h2>Chain status<span class='pill "+esc(cv.state)+"'>"+esc(cv.state)+"</span></h2>"+
+    "<p>"+esc(cv.detail)+". Snapshot height "+esc(ch.snapshot_height)+", runtime "+esc(ch.runtime_name)+" "+esc(ch.runtime_spec)+".</p>"+
+    "<p class='note'>Source: "+esc(ch.source)+". A stalled head can mean a halt or a stale read. The page flags it either way.</p></div>";
+  html+="<div class='card'><h2>Key migration</h2><p><b>"+esc((d.key_migration||{}).state)+"</b></p><p class='note'>"+esc((d.key_migration||{}).detail)+"</p></div>";
+  html+="<div class='card'><h2>Bridge outflows</h2><p><b>"+esc((d.bridge||{}).state)+"</b></p><p class='note'>"+esc((d.bridge||{}).detail)+"</p></div>";
+  html+="<div class='card'><h2>Recent runtime releases</h2><ul>"+
+    (d.releases||[]).map(r=>"<li><a href='"+esc(r.url)+"'>"+esc(r.tag)+"</a> · "+esc(r.published_at)+"</li>").join("")+"</ul></div>";
+  document.getElementById("cards").innerHTML=html;
+  document.getElementById("timeline").innerHTML="<h2>Incident timeline, as evidence</h2><ul>"+
+    (d.timeline||[]).map(x=>"<li><b>"+esc(x.date)+"</b> · "+esc(x.event)+"</li>").join("")+"</ul>";
+  document.getElementById("limits").innerHTML="<ul>"+
+    (d.limits||[]).map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>";
+  document.getElementById("sources").innerHTML="<ul>"+
+    (d.sources||[]).map(x=>"<li><a href='"+esc(x)+"'>"+esc(x)+"</a></li>").join("")+"</ul>";
+}
+refresh(); setInterval(refresh,60000);
 </script>
 </body>
 </html>

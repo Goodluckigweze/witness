@@ -161,3 +161,31 @@ def test_full_round_honest_miner_beats_liar_when_canary_is_down():
         canary_server.shutdown()
         honest_server.should_exit = True
         liar_server.should_exit = True
+
+
+def test_dependency_verdict():
+    from witness.security import dependency_verdict
+    assert dependency_verdict("3.1.0", "3.2.0")["state"] == "behind"
+    assert dependency_verdict("3.2.0", "3.2.0")["state"] == "current"
+    assert dependency_verdict(None, "3.2.0")["state"] == "unknown"
+
+
+def test_chain_verdict():
+    from witness.security import chain_verdict
+    assert chain_verdict(1000, 900, 1200)["state"] == "live"
+    assert chain_verdict(900, 900, 1200)["state"] == "stalled"
+    assert chain_verdict(None, 900, 1200)["state"] == "unknown"
+
+
+def test_security_routes():
+    from fastapi.testclient import TestClient
+    from witness.scoreboard import app
+    client = TestClient(app)
+    page = client.get("/security")
+    assert page.status_code == 200
+    assert "Network reliability" in page.text
+    data = client.get("/api/security").json()
+    assert data["dependency"]["package"] == "risc0-zkvm"
+    assert data["dependency"]["verdict"]["state"] in (
+        "behind", "current", "unknown")
+    assert data["limits"]

@@ -197,3 +197,17 @@ Vercel on a schedule and commit fresh state, then Vercel
 redeploys from the repository. The Codespace demo remains a
 backup. Local chain work uses requirements-full.txt. The web
 scoreboard uses the lighter requirements.txt.
+
+## Network reliability page
+
+The scoreboard now carries a network reliability page at
+/security, with the same data at /api/security. It watches block
+production, runtime version, recent releases, and whether a
+critical dependency is current with its security advisory. The
+December 2026 incident is the evidence for why advisory to
+upgrade lag belongs on a reliability page. Snapshot fields come
+from scripts/security_snapshot.py on the outside schedule. The
+live head is read at request time. Limits are stated on the
+page: it reports freshness, it does not prevent attacks,
+migration extrinsics are not decoded yet, and bridge outflows
+are not measured.
