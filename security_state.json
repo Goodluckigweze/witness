@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T09:30:41Z",
-  "generated_at_epoch": 1798795841.9048114,
+  "generated_at": "2027-01-02T09:29:53Z",
+  "generated_at_epoch": 1798882193.7358165,
   "signals": {
     "dependency": {
       "package": "risc0-zkvm",
@@ -42,7 +42,7 @@
       }
     ],
     "chain": {
-      "snapshot_height": 9848151,
+      "snapshot_height": 9855346,
       "runtime_spec": 608,
       "runtime_name": "node-subtensor",
       "source": "finney public RPC, read only"
@@ -53,8 +53,8 @@
       "recent": [],
       "state": "decoded from chain events",
       "window": {
-        "from_block": 9847432,
-        "to_block": 9848151,
+        "from_block": 9854627,
+        "to_block": 9855346,
         "blocks_requested": 720,
         "blocks_scanned": 720,
         "complete": true,
@@ -70,36 +70,36 @@
           "route": "taobridge",
           "label": "TaoBridge custody",
           "address": "5HiveMEoWPmQmBAb8v63bKPcFhgTGCmST1TVZNvPHSTKFLCv",
-          "in_count": 2,
-          "in_rao": 91233205203,
-          "out_count": 4,
-          "out_rao": 91226829231,
-          "in_tao": 91.233205203,
-          "out_tao": 91.226829231,
-          "net_tao": 0.006375972000000729
+          "in_count": 3,
+          "in_rao": 161216902643,
+          "out_count": 2,
+          "out_rao": 160612592701,
+          "in_tao": 161.216902643,
+          "out_tao": 160.612592701,
+          "net_tao": 0.6043099419999862
         },
         {
           "route": "forevermoney",
           "label": "ForeverMoney gateway mirror",
           "address": "5D5NjAsz8fwaGVdHZW3zhA3846MercYspxbd4ZU8TJt9wba2",
-          "in_count": 3,
-          "in_rao": 2147599497,
-          "out_count": 10,
-          "out_rao": 2147599496,
-          "in_tao": 2.147599497,
-          "out_tao": 2.147599496,
-          "net_tao": 9.999996386511611e-10
+          "in_count": 0,
+          "in_rao": 0,
+          "out_count": 0,
+          "out_rao": 0,
+          "in_tao": 0.0,
+          "out_tao": 0.0,
+          "net_tao": 0.0
         },
         {
           "route": "forevermoney",
           "label": "ForeverMoney alpha vault mirror",
           "address": "5Gv8p6jx8CuVz9dhPvgq5EkNt119r6FV4FjHDv3PgEr1jaws",
-          "in_count": 4,
-          "in_rao": 2142155774,
-          "out_count": 4,
-          "out_rao": 2142155774,
-          "in_tao": 2.142155774,
-          "out_tao": 2.142155774,
+          "in_count": 1,
+          "in_rao": 50990359,
+          "out_count": 1,
+          "out_rao": 50990359,
+          "in_tao": 0.050990359,
+          "out_tao": 0.050990359,
           "net_tao": 0.0
         },
         {
@@ -116,18 +116,18 @@
         }
       ],
       "external": {
-        "in_count": 5,
-        "in_rao": 93380804700,
-        "out_count": 14,
-        "out_rao": 93374428727,
-        "in_tao": 93.3808047,
-        "out_tao": 93.374428727,
-        "net_tao": 0.006375973000004365
+        "in_count": 4,
+        "in_rao": 161267893002,
+        "out_count": 3,
+        "out_rao": 160663583060,
+        "in_tao": 161.267893002,
+        "out_tao": 160.66358306,
+        "net_tao": 0.6043099419999862
       },
       "state": "measured for labelled routes",
       "window": {
-        "from_block": 9847432,
-        "to_block": 9848151,
+        "from_block": 9854627,
+        "to_block": 9855346,
         "blocks_requested": 720,
         "blocks_scanned": 720,
         "complete": true,
